@@ -1,22 +1,22 @@
-use gst::prelude::*;
+use gstreamer::prelude::*;
 
 fn tutorial_main() {
     // Initialize GStreamer
-    gst::init().unwrap();
+    gstreamer::init().unwrap();
 
     // Build the pipeline
     let uri = "https://gstreamer.freedesktop.org/data/media/sintel_trailer-480p.webm";
-    let pipeline = gst::parse::launch(&format!("playbin uri={uri}")).unwrap();
+    let pipeline = gstreamer::parse::launch(&format!("playbin uri={uri}")).unwrap();
 
     // Start playing
     pipeline
-        .set_state(gst::State::Playing)
+        .set_state(gstreamer::State::Playing)
         .expect("Unable to set the pipeline to the `Playing` state");
 
     // Wait until error or EOS
     let bus = pipeline.bus().unwrap();
-    for msg in bus.iter_timed(gst::ClockTime::NONE) {
-        use gst::MessageView;
+    for msg in bus.iter_timed(gstreamer::ClockTime::NONE) {
+        use gstreamer::MessageView;
 
         match msg.view() {
             MessageView::Eos(..) => break,
@@ -35,7 +35,7 @@ fn tutorial_main() {
 
     // Shutdown pipeline
     pipeline
-        .set_state(gst::State::Null)
+        .set_state(gstreamer::State::Null)
         .expect("Unable to set the pipeline to the `Null` state");
 }
 
