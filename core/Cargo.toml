@@ -1,7 +1,0 @@
-[package]
-name = "video-language-core"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-gstreamer = "0.24.2"
