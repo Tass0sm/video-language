@@ -1,1 +1,5 @@
 #+title: Video Language
+
+Guile library implementing a domain specific language for video editing. A core
+component is implemented in =c= to interface with =gstreamer= and a higher level
+guile component then uses the core component.
