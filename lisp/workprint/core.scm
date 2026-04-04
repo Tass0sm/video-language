@@ -1,4 +1,5 @@
 (define-module (workprint core)
-  #:export (j0))
+  #:export (gstreamer-example))
 
-(load-extension "libworkprint-core" "init_math_bessel")
+;; defines gstreamer-example
+(load-extension "libworkprint-core" "init_core")
